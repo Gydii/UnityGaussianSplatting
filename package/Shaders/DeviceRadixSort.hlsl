@@ -26,6 +26,14 @@
  ******************************************************************************/
 #include "SortCommon.hlsl"
 
+#pragma target 4.5
+#pragma target vulkan
+
+#if SHADER_API_VULKAN
+uint WavePrefixSum(uint val) { return SubgroupScanInclusiveAdd(val) - val; }
+uint WaveGetLaneIndex() { return gl_SubgroupInvocationID; }
+#endif
+
 #define US_DIM          128U        //The number of threads in a Upsweep threadblock
 #define SCAN_DIM        128U        //The number of threads in a Scan threadblock
 

@@ -470,19 +470,19 @@ SplatData LoadSplatData(uint idx)
         shIndex = LoadUShort(_SplatOther, otherAddr + otherStride - 2);
 
     uint shOffset = shIndex * shStride;
-    uint4 shRaw0 = _SplatSH.Load4(shOffset);
-    uint4 shRaw1 = _SplatSH.Load4(shOffset + 16);
+    uint4 shRaw0 = uint4(_SplatSH.Load(shOffset), _SplatSH.Load(shOffset + 4), _SplatSH.Load(shOffset + 8), _SplatSH.Load(shOffset + 12));
+    uint4 shRaw1 = uint4(_SplatSH.Load(shOffset + 16), _SplatSH.Load(shOffset + 20), _SplatSH.Load(shOffset + 24), _SplatSH.Load(shOffset + 28));
     if (shFormat == VECTOR_FMT_32F)
     {
-        uint4 shRaw2 = _SplatSH.Load4(shOffset + 32);
-        uint4 shRaw3 = _SplatSH.Load4(shOffset + 48);
-        uint4 shRaw4 = _SplatSH.Load4(shOffset + 64);
-        uint4 shRaw5 = _SplatSH.Load4(shOffset + 80);
-        uint4 shRaw6 = _SplatSH.Load4(shOffset + 96);
-        uint4 shRaw7 = _SplatSH.Load4(shOffset + 112);
-        uint4 shRaw8 = _SplatSH.Load4(shOffset + 128);
-        uint4 shRaw9 = _SplatSH.Load4(shOffset + 144);
-        uint4 shRawA = _SplatSH.Load4(shOffset + 160);
+        uint4 shRaw2 = uint4(_SplatSH.Load(shOffset + 32), _SplatSH.Load(shOffset + 36), _SplatSH.Load(shOffset + 40), _SplatSH.Load(shOffset + 44));
+        uint4 shRaw3 = uint4(_SplatSH.Load(shOffset + 48), _SplatSH.Load(shOffset + 52), _SplatSH.Load(shOffset + 56), _SplatSH.Load(shOffset + 60));
+        uint4 shRaw4 = uint4(_SplatSH.Load(shOffset + 64), _SplatSH.Load(shOffset + 68), _SplatSH.Load(shOffset + 72), _SplatSH.Load(shOffset + 76));
+        uint4 shRaw5 = uint4(_SplatSH.Load(shOffset + 80), _SplatSH.Load(shOffset + 84), _SplatSH.Load(shOffset + 88), _SplatSH.Load(shOffset + 92));
+        uint4 shRaw6 = uint4(_SplatSH.Load(shOffset + 96), _SplatSH.Load(shOffset + 100), _SplatSH.Load(shOffset + 104), _SplatSH.Load(shOffset + 108));
+        uint4 shRaw7 = uint4(_SplatSH.Load(shOffset + 112), _SplatSH.Load(shOffset + 116), _SplatSH.Load(shOffset + 120), _SplatSH.Load(shOffset + 124));
+        uint4 shRaw8 = uint4(_SplatSH.Load(shOffset + 128), _SplatSH.Load(shOffset + 132), _SplatSH.Load(shOffset + 136), _SplatSH.Load(shOffset + 140));
+        uint4 shRaw9 = uint4(_SplatSH.Load(shOffset + 144), _SplatSH.Load(shOffset + 148), _SplatSH.Load(shOffset + 152), _SplatSH.Load(shOffset + 156));
+        uint4 shRawA = uint4(_SplatSH.Load(shOffset + 160), _SplatSH.Load(shOffset + 164), _SplatSH.Load(shOffset + 168), _SplatSH.Load(shOffset + 172));
         uint  shRawB = _SplatSH.Load(shOffset + 176);
         s.sh.sh1.r  = asfloat(shRaw0.x); s.sh.sh1.g =  asfloat(shRaw0.y); s.sh.sh1.b =  asfloat(shRaw0.z);
         s.sh.sh2.r  = asfloat(shRaw0.w); s.sh.sh2.g =  asfloat(shRaw1.x); s.sh.sh2.b =  asfloat(shRaw1.y);
@@ -502,10 +502,10 @@ SplatData LoadSplatData(uint idx)
     }
     else if (shFormat == VECTOR_FMT_16 || shFormat > VECTOR_FMT_6)
     {
-        uint4 shRaw2 = _SplatSH.Load4(shOffset + 32);
-        uint4 shRaw3 = _SplatSH.Load4(shOffset + 48);
-        uint4 shRaw4 = _SplatSH.Load4(shOffset + 64);
-        uint3 shRaw5 = _SplatSH.Load3(shOffset + 80);
+        uint4 shRaw2 = uint4(_SplatSH.Load(shOffset + 32), _SplatSH.Load(shOffset + 36), _SplatSH.Load(shOffset + 40), _SplatSH.Load(shOffset + 44));
+        uint4 shRaw3 = uint4(_SplatSH.Load(shOffset + 48), _SplatSH.Load(shOffset + 52), _SplatSH.Load(shOffset + 56), _SplatSH.Load(shOffset + 60));
+        uint4 shRaw4 = uint4(_SplatSH.Load(shOffset + 64), _SplatSH.Load(shOffset + 68), _SplatSH.Load(shOffset + 72), _SplatSH.Load(shOffset + 76));
+        uint3 shRaw5 = uint3(_SplatSH.Load(shOffset + 80), _SplatSH.Load(shOffset + 84), _SplatSH.Load(shOffset + 88));
         s.sh.sh1.r  = f16tof32(shRaw0.x      ); s.sh.sh1.g =  f16tof32(shRaw0.x >> 16); s.sh.sh1.b =  f16tof32(shRaw0.y      );
         s.sh.sh2.r  = f16tof32(shRaw0.y >> 16); s.sh.sh2.g =  f16tof32(shRaw0.z      ); s.sh.sh2.b =  f16tof32(shRaw0.z >> 16);
         s.sh.sh3.r  = f16tof32(shRaw0.w      ); s.sh.sh3.g =  f16tof32(shRaw0.w >> 16); s.sh.sh3.b =  f16tof32(shRaw1.x      );
@@ -524,8 +524,8 @@ SplatData LoadSplatData(uint idx)
     }
     else if (shFormat == VECTOR_FMT_11)
     {
-        uint4 shRaw2 = _SplatSH.Load4(shOffset + 32);
-        uint3 shRaw3 = _SplatSH.Load3(shOffset + 48);
+        uint4 shRaw2 = uint4(_SplatSH.Load(shOffset + 32), _SplatSH.Load(shOffset + 36), _SplatSH.Load(shOffset + 40), _SplatSH.Load(shOffset + 44));
+        uint3 shRaw3 = uint3(_SplatSH.Load(shOffset + 48), _SplatSH.Load(shOffset + 52), _SplatSH.Load(shOffset + 56));
         s.sh.sh1 =  DecodePacked_11_10_11(shRaw0.x);
         s.sh.sh2 =  DecodePacked_11_10_11(shRaw0.y);
         s.sh.sh3 =  DecodePacked_11_10_11(shRaw0.z);

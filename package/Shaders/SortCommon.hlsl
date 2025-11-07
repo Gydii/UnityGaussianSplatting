@@ -97,9 +97,8 @@ struct DigitStruct
 //Due to a bug with SPIRV pre 1.6, we cannot use WaveGetLaneCount() to get the currently active wavesize 
 inline uint getWaveSize()
 {
-#if defined(VULKAN)
-    GroupMemoryBarrierWithGroupSync(); //Make absolutely sure the wave is not diverged here
-    return dot(countbits(WaveActiveBallot(true)), uint4(1, 1, 1, 1));
+#if SHADER_API_VULKAN
+    return WaveGetLaneCount();
 #else
     return WaveGetLaneCount();
 #endif
@@ -412,8 +411,9 @@ inline OffsetStruct RankKeysWLT16(uint waveSize, uint waveIndex, KeyStruct keys,
             GroupMemoryBarrierWithGroupSync();
             if (waveIndex % serialIterations == k && peerBits == 0)
             {
+                uint dummy;
                 InterlockedAdd(g_d[index],
-                    countbits(waveFlags) << ExtractPackedShift(keys.k[i]));
+                    countbits(waveFlags) << ExtractPackedShift(keys.k[i]), dummy);
             }
             GroupMemoryBarrierWithGroupSync();
         }
