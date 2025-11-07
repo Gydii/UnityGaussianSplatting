@@ -106,7 +106,7 @@ inline uint getWaveSize()
 
 inline uint getWaveIndex(uint gtid, uint waveSize)
 {
-    return gtid / waveSize;
+    return waveSize > 0 ? gtid / waveSize : 0;
 }
 
 //Radix Tricks by Michael Herf
@@ -180,6 +180,7 @@ inline uint SubPartSizeWLT16(uint waveSize, uint _serialIterations)
 
 inline uint SharedOffsetWLT16(uint gtid, uint waveSize, uint _serialIterations)
 {
+    if (_serialIterations == 0) return 0;
     return WaveGetLaneIndex() +
         (getWaveIndex(gtid, waveSize) / _serialIterations * SubPartSizeWLT16(waveSize, _serialIterations)) +
         (getWaveIndex(gtid, waveSize) % _serialIterations * waveSize);
@@ -202,7 +203,7 @@ inline uint GlobalHistOffset()
 
 inline uint WaveHistsSizeWGE16(uint waveSize)
 {
-    return D_DIM / waveSize * RADIX;
+    return waveSize > 0 ? D_DIM / waveSize * RADIX : 0;
 }
 
 inline uint WaveHistsSizeWLT16()
@@ -218,7 +219,7 @@ inline uint WaveHistsSizeWLT16()
 //some operations are peformed serially.
 inline uint SerialIterations(uint waveSize)
 {
-    return (D_DIM / waveSize + 31) >> 5;
+    return waveSize > 0 ? (D_DIM / waveSize + 31) >> 5 : 0;
 }
 
 inline void ClearWaveHists(uint gtid, uint waveSize)
@@ -538,6 +539,7 @@ inline void UpdateOffsetsWLT16(
     inout OffsetStruct offsets,
     KeyStruct keys)
 {
+    if (serialIterations == 0) return;
     if (gtid >= waveSize * serialIterations)
     {
         const uint t = getWaveIndex(gtid, waveSize) / serialIterations * HALF_RADIX;
